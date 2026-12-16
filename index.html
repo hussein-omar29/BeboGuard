@@ -39,4 +39,16 @@ let me=JSON.parse(localStorage.getItem('bebo_me')||'null');if(me)showApp(me);
 <button>📞 Delete Call History</button>
 <button>🧹 Clear Cache</button>
 <p>🔒 Ujumbe umefungwa - ni wewe na mteja tu</p>
-</div></body></html>
+</div><script>
+let btn = document.querySelector('button');
+if(btn){
+ btn.onclick = function(){
+  document.querySelectorAll('div').forEach(d=>{
+   if(d.textContent.includes('Channels') || d.textContent.includes('Usalama')){
+    d.style.display='block';
+   }
+  });
+  alert('Karibu ndani ya BeboGuard!');
+ }
+}
+</script></body></html>
