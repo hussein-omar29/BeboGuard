@@ -24,4 +24,10 @@ function voiceCall(){callStatus.innerText='📞 Voice Call inaendelea - Encrypte
 async function videoCall(){try{let s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});vid.srcObject=s;callStatus.innerText='📹 Video / LIVE inaendelea - Encrypted 🔒';}catch(e){alert('Ruhusu Camera + Microphone');}}
 function logout(){localStorage.removeItem('bebo_me');location.reload();}
 let me=JSON.parse(localStorage.getItem('bebo_me')||'null');if(me)showApp(me);
-</script></body></html>
+</script><!-- CHANNELS -->
+<div style="padding:20px">
+<h2>📢 Channels</h2>
+<p>🌍 World Free Communication - Follow</p>
+<p>🛡️ BeboGuard - Follow</p>
+<button>+ Create Channel</button>
+</div></body></html>
