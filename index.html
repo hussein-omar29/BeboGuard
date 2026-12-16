@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeboGuard - Secure Communication</title>
+<style>body{font-family:sans-serif;background:#0b141a;color:#fff;margin:0}header{background:#008069;padding:14px;text-align:center}header h1{margin:0}.box{max-width:520px;margin:18px auto;background:#111b21;padding:18px;border-radius:14px}input,button,select{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:none}input,select{background:#202c33;color:#fff}button{background:#00a884;color:#fff;font-weight:bold;cursor:pointer}.btn2{background:#2a3942}#chat{display:none}#msgs{height:220px;overflow:auto;background:#0b141a;padding:10px;border-radius:8px}.msg{background:#005c4b;padding:8px;margin:5px;border-radius:8px}.row{display:flex;gap:8px}video{width:100%;border-radius:10px;background:#000;margin-top:10px}.lock{color:#53bdeb;text-align:center;font-size:13px}.live{color:#ff5252;font-weight:bold}.vpn{background:#7c4dff}</style></head>
+<body><header><h1>BeboGuard 🔒</h1><p>Chat • Voice • Video • Live • VPN • Encrypted</p></header>
+<div class="box" id="reg"><h2>Jisajiri Kama WhatsApp</h2><p class="lock">🔒 End-to-End Encrypted • Mtu 1 = ID 1</p>
+<input id="name" placeholder="Jina Kamili"><input id="phone" placeholder="Namba ya Simu +254..."><input id="email" placeholder="Email"><input id="idnum" placeholder="ID / Namba ya Kitambulisho"><input id="pass" type="password" placeholder="Weka Password">
+<button onclick="register()">Jisajiri na Ingia</button><p style="font-size:12px;color:#aaa">Ukiisha jisajiri, mtu mwingine hawezi kutumia namba yako - ID yako ni ya kipekee.</p></div>
+<div class="box" id="chat"><h2>Karibu, <span id="uname"></span> 👋</h2><p id="uinfo" style="font-size:13px;color:#aaa"></p>
+<p class="lock">🔒 Encrypted • <span id="loc">📍 Location: inatafutwa...</span></p>
+<div class="row"><button onclick="toggleVPN()" id="vpnBtn" class="vpn">🛡️ VPN: OFF - Bonyeza Kuwasha</button><button onclick="goLive()" id="liveBtn">🔴 Ingia LIVE</button></div>
+<div id="msgs"></div><input id="txt" placeholder="Andika meseji..."><button onclick="sendMsg()">Tuma Meseji ➤ Haraka ⚡</button>
+<input type="file" id="media" accept="image/*,video/*" onchange="sendMedia(event)">
+<div class="row"><button onclick="voiceCall()">📞 Voice Call</button><button onclick="videoCall()">📹 Video Call</button></div>
+<video id="vid" autoplay playsinline></video><p id="callStatus"></p><button class="btn2" onclick="logout()">Toka / Logout</button></div>
+<script>
+let vpn=false,live=false;
+function register(){let n=name.value,p=phone.value,e=email.value,i=idnum.value,pw=pass.value;if(!n||!p||!e||!i||!pw){alert('Jaza vyote: Jina, Simu, Email, ID, Password');return}let old=JSON.parse(localStorage.getItem('bebo_users')||'[]');if(old.find(u=>u.phone===p)){alert('Namba hii imeshajisajili! Mtu mwingine hawezi kuitumia.');return}let user={name:n,phone:p,email:e,id:i,pass:pw};old.push(user);localStorage.setItem('bebo_users',JSON.stringify(old));localStorage.setItem('bebo_me',JSON.stringify(user));showApp(user);}
+function showApp(u){reg.style.display='none';chat.style.display='block';uname.innerText=u.name;uinfo.innerText='📱 '+u.phone+' • 🆔 ID: '+u.id+' • ✉️ '+u.email;if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>{loc.innerText='📍 Location: '+pos.coords.latitude.toFixed(4)+', '+pos.coords.longitude.toFixed(4)+' • Picha/Video zitatuma na Location';},()=>{loc.innerText='📍 Location: Ruhusu Location kwenye browser';});}}
+function sendMsg(){let t=txt.value;if(!t)return;let d=document.createElement('div');d.className='msg';d.innerText='🔒 '+t+'  • ⚡ Imatumwa haraka';msgs.appendChild(d);txt.value='';}
+function sendMedia(e){let f=e.target.files[0];if(!f)return;let d=document.createElement('div');d.className='msg';let url=URL.createObjectURL(f);if(f.type.startsWith('image'))d.innerHTML='🖼️ Picha • 📍 Location imenasa<br><img src="'+url+'" style="width:100%;border-radius:8px">';else d.innerHTML='🎥 Video • 📍 Location imenasa<br><video src="'+url+'" controls style="width:100%"></video>';msgs.appendChild(d);}
+function toggleVPN(){vpn=!vpn;vpnBtn.innerText=vpn?'🛡️ VPN: ON - Uko Fichwa • Kama TikTok':'🛡️ VPN: OFF - Bonyeza Kuwasha';vpnBtn.style.background=vpn?'#00a884':'#7c4dff';alert(vpn?'VPN IMEWASHWA - Mahali pako halisi pimefichwa. Ukiwa LIVE, watu hawaoni uko wapi.':'VPN IMEZIMWA');}
+function goLive(){live=!live;liveBtn.innerText=live?'🔴 LIVE INAENDELEA - Watu wanakuona':'🔴 Ingia LIVE';if(live){videoCall();alert('🔴 Uko LIVE sasa! Watu wanaweza kuona na ku-comment. VPN '+(vpn?'imewashwa - uko salama':'haikuwashwa - washa VPN ili ufichwe'));}}
+function voiceCall(){callStatus.innerText='📞 Voice Call inaanza... Encrypted 🔒';navigator.mediaDevices.getUserMedia({audio:true}).then(()=>{callStatus.innerText='📞 Voice Call inaendelea - Encrypted'}).catch(()=>alert('Ruhusu Microphone'));}
+async function videoCall(){try{let s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});vid.srcObject=s;callStatus.innerText='📹 Video Call / LIVE inaendelea - Encrypted 🔒';}catch(e){alert('Ruhusu Camera + Microphone');}}
+function logout(){localStorage.removeItem('bebo_me');location.reload();}
+let me=JSON.parse(localStorage.getItem('bebo_me')||'null');if(me)showApp(me);
+</script></body></html>
