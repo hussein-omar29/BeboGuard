@@ -52,3 +52,25 @@ if(btn){
  }
 }
 </script></body></html>
+<script>
+window.onload = function(){
+ document.querySelectorAll('div').forEach(d=>{
+  if(d.textContent.includes('Channels') || d.textContent.includes('Usalama')){
+   d.style.display='none';
+  }
+ });
+ let btns = document.querySelectorAll('button');
+ btns.forEach(b=>{
+  if(b.textContent.includes('Register')){
+   b.onclick = function(){
+    document.querySelectorAll('div').forEach(d=>{
+     if(d.textContent.includes('Channels') || d.textContent.includes('Usalama')){
+      d.style.display='block';
+     }
+    });
+    alert('Karibu ndani!');
+   }
+  }
+ });
+}
+</script>
